@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Professor de Yoga - Artur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .summary-section {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .summary-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .summary-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item strong {
+            color: #333;
+        }
+
+        .required {
+            color: #f44336;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧘‍♂️ Formulário do Professor</h1>
+            <p>Artur - Professor de Yoga</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <form id="professorForm">
+                <!-- Seção 1: Informações Pessoais -->
+                <div class="section active" data-section="1">
+                    <h2 class="section-title">Informações Pessoais</h2>
+                    <p class="section-subtitle">Vamos começar com suas informações básicas</p>
+
+                    <div class="form-group">
+                        <label for="nomeCompleto">Nome Completo <span class="required">*</span></label>
+                        <input type="text" id="nomeCompleto" name="nomeCompleto" required placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone/WhatsApp <span class="required">*</span></label>
+                        <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cidade">Cidade/Estado</label>
+                        <input type="text" id="cidade" name="cidade" placeholder="Ex: São Paulo, SP">
+                    </div>
+                </div>
+
+                <!-- Seção 2: Experiência Profissional -->
+                <div class="section" data-section="2">
+                    <h2 class="section-title">Experiência Profissional</h2>
+                    <p class="section-subtitle">Conte-nos sobre sua jornada no yoga</p>
+
+                    <div class="form-group">
+                        <label for="anosExperiencia">Anos de Experiência no Yoga <span class="required">*</span></label>
+                        <input type="number" id="anosExperiencia" name="anosExperiencia" required min="0" placeholder="Ex: 5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formacao">Formação e Certificações <span class="required">*</span></label>
+                        <textarea id="formacao" name="formacao" required placeholder="Descreva suas formações, cursos e certificações em yoga..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estilosYoga">Estilos de Yoga que Pratica/Ensina <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hatha" name="estilosYoga" value="Hatha">
+                                <label for="hatha">Hatha Yoga</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="vinyasa" name="estilosYoga" value="Vinyasa">
+                                <label for="vinyasa">Vinyasa</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ashtanga" name="estilosYoga" value="Ashtanga">
+                                <label for="ashtanga">Ashtanga</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="iyengar" name="estilosYoga" value="Iyengar">
+                                <label for="iyengar">Iyengar</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="kundalini" name="estilosYoga" value="Kundalini">
+                                <label for="kundalini">Kundalini</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="yin" name="estilosYoga" value="Yin">
+                                <label for="yin">Yin Yoga</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="power" name="estilosYoga" value="Power">
+                                <label for="power">Power Yoga</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="restaurativo" name="estilosYoga" value="Restaurativo">
+                                <label for="restaurativo">Yoga Restaurativo</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="outrosEstilos">Outros Estilos</label>
+                        <input type="text" id="outrosEstilos" name="outrosEstilos" placeholder="Descreva outros estilos que pratica">
+                    </div>
+                </div>
+
+                <!-- Seção 3: Serviços Oferecidos -->
+                <div class="section" data-section="3">
+                    <h2 class="section-title">Serviços Oferecidos</h2>
+                    <p class="section-subtitle">Quais serviços você oferece aos seus alunos?</p>
+
+                    <div class="form-group">
+                        <label for="tiposAula">Tipos de Aula <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="presencial" name="tiposAula" value="Presencial">
+                                <label for="presencial">Aulas Presenciais</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="online" name="tiposAula" value="Online">
+                                <label for="online">Aulas Online</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="particular" name="tiposAula" value="Particular">
+                                <label for="particular">Aulas Particulares</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="grupo" name="tiposAula" value="Grupo">
+                                <label for="grupo">Aulas em Grupo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="empresas" name="tiposAula" value="Empresas">
+                                <label for="empresas">Yoga Corporativo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="workshops" name="tiposAula" value="Workshops">
+                                <label for="workshops">Workshops/Retiros</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publicoAlvo">Público-Alvo Principal</label>
+                        <textarea id="publicoAlvo" name="publicoAlvo" placeholder="Ex: Iniciantes, profissionais estressados, idosos, atletas, gestantes..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diferenciais">Diferenciais e Especialidades</label>
+                        <textarea id="diferenciais" name="diferenciais" placeholder="O que torna suas aulas únicas? Alguma especialização específica?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 4: Sobre Você -->
+                <div class="section" data-section="4">
+                    <h2 class="section-title">Sobre Você</h2>
+                    <p class="section-subtitle">Compartilhe sua história e filosofia</p>
+
+                    <div class="form-group">
+                        <label for="biografia">Biografia/História Pessoal <span class="required">*</span></label>
+                        <textarea id="biografia" name="biografia" required placeholder="Conte sua história: Como começou no yoga? O que te inspirou? Qual sua jornada até aqui?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filosofia">Filosofia de Ensino</label>
+                        <textarea id="filosofia" name="filosofia" placeholder="Qual sua abordagem ao ensinar yoga? Quais valores você transmite aos seus alunos?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="missao">Missão/Propósito</label>
+                        <textarea id="missao" name="missao" placeholder="Qual o seu propósito como professor de yoga? O que você deseja transformar na vida dos seus alunos?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 5: Presença Online -->
+                <div class="section" data-section="5">
+                    <h2 class="section-title">Presença Online</h2>
+                    <p class="section-subtitle">Onde podemos encontrá-lo online?</p>
+
+                    <div class="form-group">
+                        <label for="website">Website/Blog</label>
+                        <input type="url" id="website" name="website" placeholder="https://seusite.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instagram">Instagram</label>
+                        <input type="text" id="instagram" name="instagram" placeholder="@seuinstagram">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facebook">Facebook</label>
+                        <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/seuperfil">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="youtube">YouTube</label>
+                        <input type="url" id="youtube" name="youtube" placeholder="https://youtube.com/seucanal">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/seuperfil">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="outrasRedes">Outras Redes Sociais</label>
+                        <textarea id="outrasRedes" name="outrasRedes" placeholder="TikTok, Twitter, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 6: Informações Adicionais -->
+                <div class="section" data-section="6">
+                    <h2 class="section-title">Informações Adicionais</h2>
+                    <p class="section-subtitle">Últimos detalhes importantes</p>
+
+                    <div class="form-group">
+                        <label for="horarios">Horários Disponíveis</label>
+                        <textarea id="horarios" name="horarios" placeholder="Descreva seus horários de disponibilidade para aulas"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="localizacao">Localização das Aulas (se presencial)</label>
+                        <input type="text" id="localizacao" name="localizacao" placeholder="Endereço do estúdio ou local onde leciona">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="investimento">Informações sobre Investimento</label>
+                        <textarea id="investimento" name="investimento" placeholder="Valores de aulas, pacotes, mensalidades (opcional)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="depoimentos">Depoimentos de Alunos</label>
+                        <textarea id="depoimentos" name="depoimentos" placeholder="Se tiver depoimentos de alunos, compartilhe aqui"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="objetivos">Objetivos com Este Formulário</label>
+                        <textarea id="objetivos" name="objetivos" placeholder="O que você espera alcançar? Como podemos te ajudar?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 7: Resumo -->
+                <div class="section" data-section="7">
+                    <h2 class="section-title">Resumo das Informações</h2>
+                    <p class="section-subtitle">Revise todas as informações antes de enviar</p>
+                    <div id="summaryContent"></div>
+                </div>
+
+                <!-- Seção 8: Sucesso -->
+                <div class="section" data-section="8">
+                    <div class="success-message">
+                        <div class="icon">✅</div>
+                        <h2>Formulário Enviado com Sucesso!</h2>
+                        <p>Suas informações foram salvas. Você pode baixar uma cópia em JSON clicando no botão abaixo.</p>
+                        <button type="button" class="btn-success" id="downloadBtn" style="margin-top: 20px;">
+                            📥 Baixar Informações (JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botões de Navegação -->
+                <div class="button-group">
+                    <button type="button" class="btn-secondary" id="prevBtn" style="display: none;">
+                        ← Anterior
+                    </button>
+                    <button type="button" class="btn-primary" id="nextBtn">
+                        Próximo →
+                    </button>
+                    <button type="button" class="btn-success" id="submitBtn" style="display: none;">
+                        ✓ Enviar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 7; // 7 seções de preenchimento (8ª é a de sucesso)
+        const formData = {};
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function showSection(sectionNumber) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionNumber}"]`).classList.add('active');
+
+            // Atualizar botões
+            prevBtn.style.display = sectionNumber > 1 && sectionNumber <= totalSections ? 'block' : 'none';
+
+            if (sectionNumber === totalSections) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else if (sectionNumber > totalSections) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+                prevBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateCurrentSection() {
+            const currentSectionElement = document.querySelector(`[data-section="${currentSection}"]`);
+            const requiredInputs = currentSectionElement.querySelectorAll('[required]');
+
+            for (let input of requiredInputs) {
+                if (input.type === 'checkbox') {
+                    const checkboxGroup = currentSectionElement.querySelectorAll(`[name="${input.name}"]`);
+                    const isChecked = Array.from(checkboxGroup).some(cb => cb.checked);
+                    if (!isChecked) {
+                        alert('Por favor, selecione pelo menos uma opção nos campos obrigatórios.');
+                        return false;
+                    }
+                } else if (!input.value.trim()) {
+                    alert('Por favor, preencha todos os campos obrigatórios (*)');
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function collectFormData() {
+            const form = document.getElementById('professorForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (!formData[input.name]) {
+                        formData[input.name] = [];
+                    }
+                    if (input.checked && !formData[input.name].includes(input.value)) {
+                        formData[input.name].push(input.value);
+                    }
+                } else {
+                    formData[input.name] = input.value;
+                }
+            });
+        }
+
+        function generateSummary() {
+            const summaryContent = document.getElementById('summaryContent');
+            let html = '';
+
+            const sections = [
+                {
+                    title: 'Informações Pessoais',
+                    fields: ['nomeCompleto', 'email', 'telefone', 'cidade']
+                },
+                {
+                    title: 'Experiência Profissional',
+                    fields: ['anosExperiencia', 'formacao', 'estilosYoga', 'outrosEstilos']
+                },
+                {
+                    title: 'Serviços Oferecidos',
+                    fields: ['tiposAula', 'publicoAlvo', 'diferenciais']
+                },
+                {
+                    title: 'Sobre Você',
+                    fields: ['biografia', 'filosofia', 'missao']
+                },
+                {
+                    title: 'Presença Online',
+                    fields: ['website', 'instagram', 'facebook', 'youtube', 'linkedin', 'outrasRedes']
+                },
+                {
+                    title: 'Informações Adicionais',
+                    fields: ['horarios', 'localizacao', 'investimento', 'depoimentos', 'objetivos']
+                }
+            ];
+
+            sections.forEach(section => {
+                html += `<div class="summary-section"><h3>${section.title}</h3>`;
+                section.fields.forEach(field => {
+                    const value = formData[field];
+                    if (value && (Array.isArray(value) ? value.length > 0 : value.trim())) {
+                        const label = document.querySelector(`label[for="${field}"]`)?.textContent.replace('*', '').trim() || field;
+                        const displayValue = Array.isArray(value) ? value.join(', ') : value;
+                        html += `<div class="summary-item"><strong>${label}:</strong><br>${displayValue}</div>`;
+                    }
+                });
+                html += '</div>';
+            });
+
+            summaryContent.innerHTML = html;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (validateCurrentSection()) {
+                collectFormData();
+                currentSection++;
+                if (currentSection === 7) {
+                    generateSummary();
+                }
+                showSection(currentSection);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentSection--;
+            showSection(currentSection);
+        });
+
+        submitBtn.addEventListener('click', () => {
+            collectFormData();
+            formData.dataEnvio = new Date().toISOString();
+
+            // Salvar no localStorage
+            localStorage.setItem('professorFormData', JSON.stringify(formData, null, 2));
+
+            currentSection = 8;
+            showSection(currentSection);
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const dataStr = JSON.stringify(formData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `professor-artur-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Telefone mask
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+            }
+            e.target.value = value;
+        });
+
+        // Inicializar
+        updateProgress();
+    </script>
+</body>
+</html>
